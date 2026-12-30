@@ -7,7 +7,6 @@ import (
 	"net/http"
 	"os"
 	"path"
-	"strings"
 	"sync"
 
 	"github.com/k0kubun/go-ansi"
@@ -150,9 +149,10 @@ func (d *Downloader) merge(filename string) error {
 	return nil
 }
 
-// getPartDir 部分文件存放的目录
+// getPartDir 部分文件存放的目录。
+// 使用完整文件名加后缀，避免 go1.17.7.src.tar.gz 这类多段扩展名被按第一个点截断（issue #2）。
 func (d *Downloader) getPartDir(filename string) string {
-	return strings.SplitN(filename, ".", 2)[0]
+	return filename + ".parts"
 }
 
 // getPartFilename 构造部分文件的名字
